@@ -1,41 +1,44 @@
-import predict from "./model.tsx";
-import Questionaire from "./components/Questionaire.tsx";
-
-type ModelData = {
-  categorical_features: string[];
-  ohe_categories: string[][];
-  mean: number[];
-  scale: number[];
-  coefficients: number[];
-  intercept: number;
-};
-
-import rawmodel from "./model_parameters.json";
-
-const model = rawmodel as ModelData;
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./Pages/Home.tsx";
+import About from "./Pages/About.tsx";
+import SalaryPredictor from "./Pages/SalaryPredictor.tsx";
 
 function App() {
-  const questions = [
-    ["What is your dream job title?", model["ohe_categories"][0]],
-    ["What size company do you want to work at?", model["ohe_categories"][3]],
-    [
-      "What is your highest planned level of education?",
-      model["ohe_categories"][1],
-    ],
-    ["Where do you want to work?", model["ohe_categories"][4]],
-    ["What industry do you want to work in?", model["ohe_categories"][2]],
-  ];
-
   return (
-    <div className="container">
-      <div className="row">
-        <h1>Computer Science Career Salary Outcomes</h1>
-      </div>
-      <div className="row mt-3">
-        <Questionaire questions={questions} />
-      </div>
-    </div>
+    <>
+      <nav className="navbar navbar-expand">
+        <div className="container bg-light">
+          <a className="navbar-brand" href="SalaryPredictor">
+            Salary Predictor
+          </a>
+          <ul className="navbar-nav">
+            <li>
+              <a className="nav-link" href="home">
+                Home
+              </a>
+            </li>
+            <li>
+              <a className="nav-link" href="about">
+                About
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+      <Router>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/SalaryPredictor" element={<SalaryPredictor />} />
+        </Routes>
+      </Router>
+    </>
   );
 }
 
 export default App;
+
+/**
+ *
+ */
