@@ -1,5 +1,6 @@
 import { use, useState } from "react";
 import predict from "../model.tsx";
+import "../App.css";
 
 type ModelData = {
   categorical_features: string[];
@@ -74,7 +75,7 @@ function Questionaire({ questions }: Props) {
               </select>
             </div>
             <button
-              className="btn btn-primary col-2"
+              className="btn button-color col-2"
               onClick={() => {
                 switched_answer
                   ? null

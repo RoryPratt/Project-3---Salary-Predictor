@@ -1,4 +1,5 @@
 import Questionaire from "../components/Questionaire.tsx";
+import "../App.css";
 
 type ModelData = {
   categorical_features: string[];
@@ -27,11 +28,11 @@ function SalaryPredictor() {
 
   return (
     <>
-      <div className="container">
+      <div className="container text-black row3 rounded">
         <div className="row">
           <h1>Computer Science Career Salary Outcomes</h1>
         </div>
-        <div className="row mt-3">
+        <div className="row mt-3 mb-3">
           <Questionaire questions={questions} />
         </div>
       </div>

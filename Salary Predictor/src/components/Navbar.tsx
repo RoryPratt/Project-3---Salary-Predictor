@@ -1,7 +1,7 @@
 function Navbar() {
   return (
-    <nav className="navbar navbar-expand">
-      <div className="container bg-light">
+    <nav className="navbar navbar-expand sticky-top">
+      <div className="container nav-background rounded">
         <a className="navbar-brand" href="SalaryPredictor">
           Salary Predictor
         </a>
