@@ -84,7 +84,7 @@ function Questionaire({ questions }: Props) {
               company_size: answers[2],
               location: answers[3],
               industry: answers[4],
-              experience_years: 5,
+              experience_years: 10, //Default value for now make it a slider later maybe
             },
             model,
           ),
