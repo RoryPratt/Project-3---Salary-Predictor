@@ -7,7 +7,7 @@ import json
 
 df = pd.read_csv("job_salary_prediction_dataset.csv")
 
-Onehotencoded_columns = ['job_title', 'company_size', 'education_level', 'location', 'industry']
+Onehotencoded_columns = ['job_title', 'education_level', 'industry', 'company_size', 'location']
 
 numeric_features = ["experience_years"]
 

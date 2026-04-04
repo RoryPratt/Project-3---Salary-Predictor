@@ -24,10 +24,21 @@ const input_row = {
 };
 
 function App() {
+  const questions = [
+    ["What is your dream job title?", model["ohe_categories"][0]],
+    ["What size company do you want to work at?", model["ohe_categories"][3]],
+    [
+      "What is your highest planned level of education?",
+      model["ohe_categories"][1],
+    ],
+    ["Where do you want to work?", model["ohe_categories"][4]],
+    ["What industry do you want to work in?", model["ohe_categories"][2]],
+  ];
+
   return (
     <>
-      <h1>Salary Predictor</h1>
-      <Questionaire />
+      <h1>Computer Science Career Salary Outcomes</h1>
+      <Questionaire questions={questions} />
     </>
   );
 }

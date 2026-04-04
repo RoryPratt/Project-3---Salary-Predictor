@@ -1,10 +1,8 @@
 interface Props {
-  index: number;
-
   children: string;
 }
 
-function Question({ children, index }: Props) {
+function Question({ children }: Props) {
   return <p>{children}</p>;
 }
 

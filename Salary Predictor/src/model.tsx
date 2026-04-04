@@ -22,6 +22,8 @@ function transformRow(row: InputRow, model: ModelData): number[] {
     }
   }
 
+  features.push(Number(row["experience_years"]));
+
   return features;
 }
 

@@ -19,34 +19,28 @@ pipe = Pipeline([
     ('model', LinearRegression())
 ])
 
-scaler = StandardScaler()
-scaler.fit(X_train)
-x_processed = scaler.transform(X_train)
-#print(x_processed)
-print(x_processed.tolist()[0])
-
 pipe.fit(X_train, y_train)
 
 scaler = pipe.named_steps["scale"]
 
-# with open("data_p1.json", "r") as file:
-#    data_p1 = json.load(file)
+with open("data_p1.json", "r") as file:
+   data_p1 = json.load(file)
 
-# data = {
-#     **data_p1,
-#     "intercept": pipe.named_steps["model"].intercept_,
-#     "coefficients": pipe.named_steps["model"].coef_.tolist(),
-#     "mean": scaler.mean_.tolist(),
-#     "scale": scaler.scale_.tolist()
-# }
+data = {
+    **data_p1,
+    "intercept": pipe.named_steps["model"].intercept_,
+    "coefficients": pipe.named_steps["model"].coef_.tolist(),
+    "mean": scaler.mean_.tolist(),
+    "scale": scaler.scale_.tolist()
+}
 
-#with open("./Salary Predictor/src/model_parameters.json", "w") as file:
-#   json.dump(data, file)
+with open("./Salary Predictor/src/model_parameters.json", "w") as file:
+  json.dump(data, file)
 
 
 pred = pipe.predict(X_train)
 
-#print(pred)
+print(pred)
 
 
 # print(r"R^2: {}", pipe.score(X_test, y_test))
