@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 
 
-df = pd.read_csv("data.csv")
+df = pd.read_csv("./data.csv")
 
 y_train = df['43']
 X_train = df.drop('43', axis=1)
@@ -19,23 +19,34 @@ pipe = Pipeline([
     ('model', LinearRegression())
 ])
 
-pipe.fit(X_train, y_train)
+scaler = StandardScaler()
+scaler.fit(X_train)
+x_processed = scaler.transform(X_train)
+#print(x_processed)
+print(x_processed.tolist()[0])
 
-print(pipe.named_steps["model"].coef_)
+pipe.fit(X_train, y_train)
 
 scaler = pipe.named_steps["scale"]
 
-data = {
-    "intercept": pipe.named_steps["model"].intercept_,
-    "coefficients": pipe.named_steps["model"].coef_.tolist(),
-    "mean": scaler.mean_.tolist(),
-    "scale": scaler.scale_.tolist()
-}
+# with open("data_p1.json", "r") as file:
+#    data_p1 = json.load(file)
 
-with open("model_parameters.json", "w") as file:
-    json.dump(data, file)
+# data = {
+#     **data_p1,
+#     "intercept": pipe.named_steps["model"].intercept_,
+#     "coefficients": pipe.named_steps["model"].coef_.tolist(),
+#     "mean": scaler.mean_.tolist(),
+#     "scale": scaler.scale_.tolist()
+# }
 
-# pred = pipe.predict(X_test)
+#with open("./Salary Predictor/src/model_parameters.json", "w") as file:
+#   json.dump(data, file)
+
+
+pred = pipe.predict(X_train)
+
+#print(pred)
 
 
 # print(r"R^2: {}", pipe.score(X_test, y_test))
