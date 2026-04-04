@@ -14,15 +14,6 @@ import rawmodel from "./model_parameters.json";
 
 const model = rawmodel as ModelData;
 
-const input_row = {
-  job_title: "AI Engineer",
-  company_size: "Medium",
-  education_level: "Bachelor",
-  location: "India",
-  industry: "Healthcare",
-  experience_years: 10,
-};
-
 function App() {
   const questions = [
     ["What is your dream job title?", model["ohe_categories"][0]],
@@ -36,10 +27,14 @@ function App() {
   ];
 
   return (
-    <>
-      <h1>Computer Science Career Salary Outcomes</h1>
-      <Questionaire questions={questions} />
-    </>
+    <div className="container">
+      <div className="row">
+        <h1>Computer Science Career Salary Outcomes</h1>
+      </div>
+      <div className="row mt-3">
+        <Questionaire questions={questions} />
+      </div>
+    </div>
   );
 }
 
